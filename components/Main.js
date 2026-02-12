@@ -194,7 +194,7 @@ const Main = () => {
         </section>
 
         {/* SCREEN 3 */}
-        {/* <section className={`screen screen-3 ${screen === 3 ? "active" : ""}`}>
+        <section className={`screen screen-3 ${screen === 3 ? "active" : ""}`}>
           <h1>🎉 Congratulations 🎉</h1>
           <p>“You made the right ✅ choice, babe! 😄💕”</p>
 
@@ -208,7 +208,7 @@ const Main = () => {
           >
             <source src="/images/happy-dance.mp4" type="video/mp4" />
           </video>
-        </section> */}
+        </section>
 
       </div>
     </section>
