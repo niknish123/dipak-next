@@ -2,16 +2,20 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import BackgroundCanvas from "./BackgroundCanvas";
+import Image from "next/image";
 
 const Main = () => {
   const [screen, setScreen] = useState(1);
-  const [showNoVideo, setShowNoVideo] = useState(false);
 
-  // Separate refs
+  // NO button position state
+  const [noPosition, setNoPosition] = useState({
+    top: 300,
+    left: 500,
+  });
+
+  // Video refs
   const videoScreen2Ref = useRef(null);
-  const videoNoRef = useRef(null);
   const videoCongratsRef = useRef(null);
-  const noTimeoutRef = useRef(null);
 
   // =============================
   // CONFETTI EFFECT
@@ -107,23 +111,21 @@ const Main = () => {
   }, [screen]);
 
   // =============================
-  // NO Button Handler
+  // Move NO button randomly
   // =============================
-  const handleNoClick = () => {
-    setShowNoVideo(true);
+  const moveNoButton = () => {
+    const padding = 120;
 
-    if (videoNoRef.current) {
-      videoNoRef.current.currentTime = 0;
-      videoNoRef.current.play().catch(() => {});
-    }
+    const maxX = window.innerWidth - padding;
+    const maxY = window.innerHeight - padding;
 
-    if (noTimeoutRef.current) {
-      clearTimeout(noTimeoutRef.current);
-    }
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
-    noTimeoutRef.current = setTimeout(() => {
-      setShowNoVideo(false);
-    }, 4000);
+    setNoPosition({
+      left: randomX,
+      top: randomY,
+    });
   };
 
   return (
@@ -168,29 +170,20 @@ const Main = () => {
 
                 <button
                   className="btn-no"
-                  onClick={handleNoClick}
+                  onMouseEnter={moveNoButton}
+                  onTouchStart={moveNoButton}
+                  style={{
+                    position: "fixed",
+                    left: noPosition.left,
+                    top: noPosition.top,
+                    transition: "0.2s ease",
+                  }}
                 >
                   No
                 </button>
               </div>
             </div>
           </div>
-
-          {/* NO Popup Video */}
-          {showNoVideo && (
-            <div className="no-video-popup">
-              <video
-                ref={videoNoRef}
-                width={260}
-                height={320}
-                autoPlay
-              playsInline
-                preload="auto"
-              >
-                <source src="/images/no-video.mp4" type="video/mp4" />
-              </video>
-            </div>
-          )}
         </section>
 
         {/* SCREEN 3 */}
@@ -198,16 +191,14 @@ const Main = () => {
           <h1>🎉 Congratulations 🎉</h1>
           <p>“You made the right ✅ choice, babe! 😄💕”</p>
 
-          <video
-            ref={videoCongratsRef}
-            className="flower-image"
-            width={320}
-            height={400}
-            playsInline
-            preload="auto"
-          >
-            <source src="/images/happy-dance.mp4" type="video/mp4" />
-          </video>
+          <Image
+            src="/images/chocolate.png"
+            alt="Man holding chocolate"
+            width={300}
+            height={300}
+            priority
+            className="screen-image3"
+          />
         </section>
 
       </div>
