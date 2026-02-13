@@ -143,7 +143,7 @@ const Main = () => {
               ref={videoScreen2Ref}
               className="man-hold-chocolate"
               width={320}
-              height={400}
+              height={320}
               autoPlay
               playsInline
               preload="auto"
@@ -185,7 +185,7 @@ const Main = () => {
           <p>“You made the right ✅ choice, babe! 😄💕”</p>
 
           <Image
-            src="/images/chocolate.png"
+            src="/images/chocolate11.png"
             alt="Man holding chocolate"
             width={300}
             height={300}
