@@ -233,44 +233,12 @@ button.btn-no {
     height: 300px;
     object-fit: contain;
 }
+.buttons{
+  gap:16px;
+}
 }
 
-.no-popup {
-  position: fixed;
-  bottom: 20px;
-  z-index: 2000;
-  animation-duration: 0.5s;
-  animation-fill-mode: forwards;
-}
 
-.no-popup video {
-  border-radius: 20px;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-}
-
-/* LEFT ANIMATION */
-.from-left {
-  left: -300px;
-  animation-name: slideLeft;
-}
-
-@keyframes slideLeft {
-  to {
-    left: 20px;
-  }
-}
-
-/* RIGHT ANIMATION */
-.from-right {
-  right: -300px;
-  animation-name: slideRight;
-}
-
-@keyframes slideRight {
-  to {
-    right: 20px;
-  }
-}
 
 
 

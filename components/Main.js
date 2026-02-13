@@ -7,11 +7,8 @@ import Image from "next/image";
 const Main = () => {
   const [screen, setScreen] = useState(1);
 
-  // NO button position state
-  const [noPosition, setNoPosition] = useState({
-    top: 300,
-    left: 500,
-  });
+  // Offset for NO button movement
+  const [noOffset, setNoOffset] = useState({ x: 0, y: 0 });
 
   // Video refs
   const videoScreen2Ref = useRef(null);
@@ -111,20 +108,17 @@ const Main = () => {
   }, [screen]);
 
   // =============================
-  // Move NO button randomly
+  // Move NO button slightly away
   // =============================
   const moveNoButton = () => {
-    const padding = 120;
+    const shift = 120; // movement range
 
-    const maxX = window.innerWidth - padding;
-    const maxY = window.innerHeight - padding;
+    const randomX = (Math.random() - 0.5) * shift;
+    const randomY = (Math.random() - 0.5) * shift;
 
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
-
-    setNoPosition({
-      left: randomX,
-      top: randomY,
+    setNoOffset({
+      x: randomX,
+      y: randomY,
     });
   };
 
@@ -173,10 +167,9 @@ const Main = () => {
                   onMouseEnter={moveNoButton}
                   onTouchStart={moveNoButton}
                   style={{
-                    position: "fixed",
-                    left: noPosition.left,
-                    top: noPosition.top,
-                    transition: "0.2s ease",
+                    transform: `translate(${noOffset.x}px, ${noOffset.y}px)`,
+                    transition: "transform 0.2s ease",
+                    position: "relative",
                   }}
                 >
                   No
